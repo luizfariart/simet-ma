@@ -1,0 +1,26 @@
+# SIMETBox minimal no Orange Pi Zero 3 (arm64, Ubuntu Jammy)
+# Build: docker compose -f docker-minimal/docker-compose.yml build
+# Up:    docker compose -f docker-minimal/docker-compose.yml up -d
+services:
+  simetbox-minimal:
+    build:
+      context: ..
+      dockerfile: docker-minimal/Dockerfile
+    image: simetbox-minimal:local
+    container_name: simetbox-minimal
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - simetbox-id:/opt/simet/etc/simet
+      - simetbox-dados:/data
+    environment:
+      SIMET_LOAD_MAX: "1.0"        # só mede com carga de 1 min <= 1.0
+      SIMET_CYCLE_MINUTES: "30"     # no máximo 1 ciclo a cada 30 min
+      SIMET_CHECK_SECONDS: "60"      # verifica a ociosidade a cada 1 min
+
+volumes:
+  simetbox-id:
+  simetbox-dados:
